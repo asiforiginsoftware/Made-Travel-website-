@@ -9,7 +9,7 @@ function Footer() {
 
     if (!email.trim()) return;
 
-    alert("Thank you for subscribing to TRAVELMATE!");
+    alert("Thank you for subscribing to Mumbai Made!");
     setEmail("");
   };
 

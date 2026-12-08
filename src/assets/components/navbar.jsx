@@ -18,8 +18,8 @@ function Navbar() {
 
       {/* Logo */}
       <a href="#home" className="navbar-logo">
-        Mumbai<span>Made.</span>
-        <small>TRAVEL & EXPLORE</small>
+        Mumbai<span> Made.</span>
+        <small style={{ textAlign: 'center' }}>TRAVEL & EXPLORE</small>
       </a>
 
       {/* Navigation Links */}
