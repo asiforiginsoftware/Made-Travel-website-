@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import './App.css'
 import Navbar from './assets/components/navbar.jsx'
+import TravelHero from './assets/components/TravelHero.jsx';
 import Footer from '../src/assets/components/Footer.jsx'
 import BookingForm from './assets/components/BookingForm.jsx';
 
@@ -9,7 +10,7 @@ function App() {
   return (
     <>
       <Navbar />
-      
+      <TravelHero />
       <main>
         <BookingForm />
       </main>
@@ -18,5 +19,5 @@ function App() {
     </>
   )
 }
-  
+
 export default App
