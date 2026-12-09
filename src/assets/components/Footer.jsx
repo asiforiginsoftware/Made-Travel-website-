@@ -1,5 +1,15 @@
+
 import { useState } from "react";
 import "./Footer.css";
+
+const galleryImages = [
+  "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=500",
+  "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=500",
+  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500",
+  "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500",
+  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500",
+  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500",
+];
 
 function Footer() {
   const [email, setEmail] = useState("");
@@ -9,111 +19,95 @@ function Footer() {
 
     if (!email.trim()) return;
 
-    alert("Thank you for subscribing to Mumbai Made!");
+    alert("Thank you for subscribing!");
     setEmail("");
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   return (
     <footer className="travel-footer">
-      <div className="footer-container">
 
-        {/* Newsletter Section */}
-        <div className="footer-newsletter">
-          <div>
-            <span className="footer-label">EXPLORE MORE</span>
-            <h2>Make your next journey unforgettable.</h2>
-            <p>
-              Get travel inspiration, destination guides
-              and exclusive travel updates.
-            </p>
-          </div>
+      {/* Newsletter Section */}
+      <section className="footer-newsletter">
+        <span className="footer-tag">EXPLORE MORE • TRAVEL MORE</span>
 
-          <form
-            className="newsletter-form"
-            onSubmit={handleSubscribe}
-          >
-            <input
-              type="email"
-              placeholder="Enter your email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <button type="submit">Subscribe ↗</button>
-          </form>
-        </div>
+        <h2>
+          SUBSCRIBE NOW FOR
+          <br />
+          UNBEATABLE TRAVEL OFFERS!
+        </h2>
 
-        <div className="footer-divider"></div>
+        <form
+          className="subscribe-form"
+          onSubmit={handleSubscribe}
+        >
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-        {/* Main Footer */}
-        <div className="footer-main">
+          <button type="submit">
+            Subscribe <span>↗</span>
+          </button>
+        </form>
 
-          <div className="footer-brand">
-            <a href="/" className="footer-logo">
-              Mumbai<span> Made.</span>
-            </a>
+        <p className="privacy-text">
+          We are committed to protecting your privacy.
+        </p>
+      </section>
 
-            <p>
-              Your journey. Your plan. Your world.
-              Discover beautiful destinations and
-              create memories that last forever.
-            </p>
-
-            <div className="footer-socials">
-              <a href="https://instagram.com" aria-label="Instagram">IG</a>
-              <a href="https://facebook.com" aria-label="Facebook">FB</a>
-              <a href="https://youtube.com" aria-label="YouTube">YT</a>
-              <a href="https://linkedin.com" aria-label="LinkedIn">IN</a>
+      {/* Image Gallery */}
+      <section className="footer-gallery">
+        <div className="gallery-track">
+          {[...galleryImages, ...galleryImages].map((image, index) => (
+            <div className="gallery-item" key={index}>
+              <img src={image} alt={`Travel destination ${index + 1}`} />
+              <div className="gallery-overlay">
+                <span>EXPLORE NOW ↗</span>
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="footer-links">
-            <h3>Explore</h3>
-            <a href="/explore">Destinations</a>
-            <a href="/experiences">Experiences</a>
-            <a href="/map">Travel Map</a>
-            <a href="/blog">Travel Stories</a>
-          </div>
+      {/* Footer Bottom */}
+      <div className="footer-bottom">
 
-          <div className="footer-links">
-            <h3>Plan Your Trip</h3>
-            <a href="/create-trip">Create a Trip</a>
-            <a href="/my-trips">My Trips</a>
-            <a href="/wishlist">Wishlist</a>
-            <a href="/toolkit">Travel Toolkit</a>
-          </div>
+        <p className="copyright">
+          © Copyright 2026 Mumbai Made
+        </p>
 
-          <div className="footer-links">
-            <h3>Company</h3>
-            <a href="/about">About Us</a>
-            <a href="/contact">Contact</a>
-            <a href="/community">Community</a>
-            <a href="/faq">FAQs</a>
-          </div>
+        <nav className="footer-links" style={{ alignItems: "center" }}>
+          <a href="/">Home</a>
+          <a href="/about">About Us</a>
+          <a href="/destination">Destination</a>
+          <a href="/package">Packages</a>
+          <a href="/contact">Contact</a>
+        </nav>
 
-          <div className="footer-links">
-            <h3>Support</h3>
-            <a href="/help">Help Center</a>
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/terms">Terms & Conditions</a>
-            <a href="/feedback">Feedback</a>
-          </div>
-
+        <div className="footer-socials">
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="YouTube">▶</a>
         </div>
 
-        <div className="footer-divider"></div>
-
-        {/* Bottom Footer */}
-        <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} Mumbai Made.
-            All rights reserved.
-          </p>
-
-          <p>Made for travellers, by travellers. ✈</p>
-
-          <a href="#top">Back to top ↑</a>
-        </div>
+        <button
+          className="back-to-top"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+        >
+          ↑
+        </button>
 
       </div>
     </footer>

@@ -1,66 +1,74 @@
 
-import { useState } from 'react'
-import './Navbar.css'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import './Navbar.css';
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Home', link: '#home' },
-    { name: 'Destinations', link: '#destinations' },
-    { name: 'Packages', link: '#packages' },
-    { name: 'About Us', link: '#about' },
-    { name: 'Contact', link: '#contact' },
-  ]
+    { name: 'Home', link: '/' },
+    { name: 'Destinations', link: '/#destinations' },
+    { name: 'Packages', link: '/#packages' },
+    { name: 'About Us', link: '/about' },
+    { name: 'Contact', link: '/#contact' },
+  ];
+
+  // Open Booking Popup
+  const openBookingPopup = () => {
+    setMenuOpen(false);
+
+    window.dispatchEvent(new Event('open-booking'));
+  };
 
   return (
     <header className="navbar">
 
       {/* Logo */}
-      <a href="#home" className="navbar-logo">
+      <Link
+        to="/"
+        className="navbar-logo"
+        onClick={() => setMenuOpen(false)}
+      >
         Mumbai<span> Made.</span>
-        <small style={{ textAlign: 'center' }}>TRAVEL & EXPLORE</small>
-      </a>
+        <small>TRAVEL & EXPLORE</small>
+      </Link>
 
       {/* Navigation Links */}
       <nav className={`navbar-links ${menuOpen ? 'active' : ''}`}>
 
         {navLinks.map((item) => (
-          <a
+          <Link
             key={item.name}
-            href={item.link}
+            to={item.link}
             onClick={() => setMenuOpen(false)}
           >
             {item.name}
-          </a>
+          </Link>
         ))}
 
-        <a href="#booking" className="mobile-book">
-          Book a Trip
-        </a>
+        {/* Mobile button inside navigation */}
+        <button
+          className="mobile-book"
+          onClick={() => window.dispatchEvent(new Event('open-booking'))}
+        >
+          Book a Trip ↗
+        </button>
 
       </nav>
 
-      {/* Right Side */}
+      {/* Desktop button outside navigation */}
       <div className="navbar-actions">
-
-        <a href="#booking" className="book-btn">
-          Book a Trip <span>↗</span>
-        </a>
-
         <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
+          className="desktop-book"
+          onClick={() => window.dispatchEvent(new Event('open-booking'))}
         >
-          {menuOpen ? '✕' : '☰'}
+          Book a Trip ↗
         </button>
-
       </div>
 
     </header>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
