@@ -2,6 +2,7 @@ import { BrowserRouter } from 'react-router-dom';
 import './App.css'
 import Navbar from './assets/components/navbar.jsx'
 import TravelHero from './assets/components/TravelHero.jsx';
+import TravelDetails from './assets/components/TravelDetails.jsx';
 import Footer from '../src/assets/components/Footer.jsx'
 import BookingForm from './assets/components/BookingForm.jsx';
 
@@ -11,6 +12,7 @@ function App() {
 
       <Navbar />
       <TravelHero />
+      <TravelDetails />
       <main>
         <BookingForm />
       </main>

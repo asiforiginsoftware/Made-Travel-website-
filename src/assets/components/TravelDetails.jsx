@@ -1,5 +1,4 @@
-
-import './info and image.css'
+import './TravelDetails.css'
 
 const destinations = [
   {
@@ -79,7 +78,7 @@ const destinations = [
   },
 ]
 
-function InfoAndImage() {
+function TravelDetails() {
   return (
     <div className="destinations-list">
       <div className="destinations-heading">
@@ -93,11 +92,10 @@ function InfoAndImage() {
 
       {destinations.map((destination, index) => (
         <section
-          className={`destination-section ${
-            destination.imageSide === 'right'
-              ? 'destination-section--image-right'
-              : ''
-          }`}
+          className={`destination-section ${destination.imageSide === 'right'
+            ? 'destination-section--image-right'
+            : ''
+            }`}
           key={destination.name}
         >
           <div className="destination-image">
@@ -160,4 +158,4 @@ function InfoAndImage() {
   )
 }
 
-export default InfoAndImage
+export default TravelDetails
