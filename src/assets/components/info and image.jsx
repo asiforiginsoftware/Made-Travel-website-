@@ -1,190 +1,163 @@
 
 import './info and image.css'
 
+const destinations = [
+  {
+    name: 'Goa',
+    country: 'India',
+    tag: 'EXPLORE INDIA',
+    title: 'Discover Beautiful Goa',
+    image: '/images/Goa.avif',
+    alt: 'Beautiful coastal scenery in Goa',
+    description:
+      'Escape to golden beaches, beautiful sunsets and the vibrant atmosphere of India’s favourite coastal destination.',
+    about:
+      'Experience relaxing beach days, Portuguese architecture, lively markets and unforgettable coastal adventures.',
+    bestTime: 'November – February',
+    activities: 'Beaches, sightseeing, water sports',
+    imageSide: 'left',
+  },
+  {
+    name: 'Bali',
+    country: 'Indonesia',
+    tag: 'EXPLORE INDONESIA',
+    title: 'Experience Magical Bali',
+    image: '/images/Bali.avif',
+    alt: 'Beautiful tropical scenery in Bali',
+    description:
+      'Discover a tropical paradise filled with beautiful temples, emerald rice terraces and breathtaking beaches.',
+    about:
+      'Explore traditional Balinese culture, volcanic landscapes, peaceful resorts and stunning natural scenery.',
+    bestTime: 'April – October',
+    activities: 'Beaches, temples, nature',
+    imageSide: 'right',
+  },
+  {
+    name: 'Dubai',
+    country: 'United Arab Emirates',
+    tag: 'EXPLORE THE UAE',
+    title: 'Experience Incredible Dubai',
+    image: '/images/Dubai.avif',
+    alt: 'Dubai city and skyline',
+    description:
+      'Explore a destination where futuristic architecture meets golden desert landscapes and luxury experiences.',
+    about:
+      'Discover iconic landmarks, traditional souks, spectacular shopping and unforgettable desert adventures.',
+    bestTime: 'November – March',
+    activities: 'City tours, shopping, desert trips',
+    imageSide: 'left',
+  },
+  {
+    name: 'Maldives',
+    country: 'Indian Ocean',
+    tag: 'EXPLORE THE ISLANDS',
+    title: 'Escape to the Maldives',
+    image: '/images/Maldives.avif',
+    alt: 'Turquoise ocean and tropical Maldives islands',
+    description:
+      'Find your perfect island escape surrounded by crystal-clear turquoise waters and beautiful tropical scenery.',
+    about:
+      'Enjoy peaceful island resorts, coral reefs, beautiful beaches and unforgettable ocean experiences.',
+    bestTime: 'November – April',
+    activities: 'Snorkeling, diving, island stays',
+    imageSide: 'right',
+  },
+  {
+    name: 'Paris',
+    country: 'France',
+    tag: 'EXPLORE EUROPE',
+    title: 'Fall in Love with Paris',
+    image: '/images/Paris.avif',
+    alt: 'Beautiful streets and architecture in Paris',
+    description:
+      'Discover the romance of Paris through historic landmarks, elegant streets and unforgettable city experiences.',
+    about:
+      'Explore famous attractions, beautiful architecture, art galleries and charming neighbourhood cafés.',
+    bestTime: 'April – June, September – October',
+    activities: 'Sightseeing, museums, dining',
+    imageSide: 'left',
+  },
+]
+
 function InfoAndImage() {
-    return (
-        <>
-            {/* GOA */}
-            <section className="destination-section">
+  return (
+    <div className="destinations-list">
+      <div className="destinations-heading">
+        <span>FIND YOUR NEXT ADVENTURE</span>
+        <h2>Explore the World</h2>
+        <p>
+          Discover extraordinary destinations and create memories
+          that stay with you forever.
+        </p>
+      </div>
 
-                <div className="destination-image">
-                    <img src="/images/Goa.avif" alt="Scenery in Goa, India" />
-                </div>
+      {destinations.map((destination, index) => (
+        <section
+          className={`destination-section ${
+            destination.imageSide === 'right'
+              ? 'destination-section--image-right'
+              : ''
+          }`}
+          key={destination.name}
+        >
+          <div className="destination-image">
+            <img
+              src={destination.image}
+              alt={destination.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
 
-                <div className="destination-info">
-                    <span className="destination-tag">
-                        EXPLORE INDIA
-                    </span>
+            <div className="destination-image-caption">
+              <span>0{index + 1}</span>
+              <strong>{destination.name}, {destination.country}</strong>
+            </div>
+          </div>
 
-                    <h2>Discover Beautiful Goa</h2>
+          <div className="destination-info">
+            <span className="destination-tag">
+              {destination.tag}
+            </span>
 
-                    <p>
-                        Goa is famous for its beautiful beaches,
-                        amazing nightlife, Portuguese architecture
-                        and delicious seafood.
-                    </p>
+            <h2>{destination.title}</h2>
 
-                    <h3>About Goa</h3>
+            <p className="destination-description">
+              {destination.description}
+            </p>
 
-                    <p>
-                        Enjoy relaxing beach sunsets, water sports,
-                        historic churches and unforgettable adventures.
-                    </p>
+            <div className="destination-about">
+              <h3>About the destination</h3>
+              <p>{destination.about}</p>
+            </div>
 
-                    <div className="destination-details">
-                        <p>📍 Location: Goa, India</p>
-                        <p>☀️ Best time: November – February</p>
-                        <p>🏖️ Activities: Beaches, sightseeing, water sports</p>
-                    </div>
-                </div>
+            <div className="destination-details">
+              <div>
+                <span>LOCATION</span>
+                <strong>{destination.name}, {destination.country}</strong>
+              </div>
 
-            </section>
+              <div>
+                <span>BEST TIME TO VISIT</span>
+                <strong>{destination.bestTime}</strong>
+              </div>
 
+              <div>
+                <span>TOP EXPERIENCES</span>
+                <strong>{destination.activities}</strong>
+              </div>
+            </div>
 
-            {/* BALI */}
-            <section className="destination-section destination-section--image-right">
-
-                <div className="destination-info">
-                    <span className="destination-tag">
-                        EXPLORE INDONESIA
-                    </span>
-
-                    <h2>Discover Beautiful Bali</h2>
-
-                    <p>
-                        Bali is famous for tropical beaches,
-                        beautiful temples, green rice terraces
-                        and amazing natural scenery.
-                    </p>
-
-                    <h3>About Bali</h3>
-
-                    <p>
-                        Bali is an Indonesian island known for its
-                        distinct Balinese Hindu culture, volcanic
-                        landscapes and beautiful terraced rice fields.
-                    </p>
-
-                    <div className="destination-details">
-                        <p>📍 Location: Bali, Indonesia</p>
-                        <p>☀️ Best time: April – October</p>
-                        <p>🏖️ Activities: Beaches, temples, sightseeing</p>
-                    </div>
-                </div>
-
-                <div className="destination-image">
-                    <img src="/images/Bali.avif" alt="Scenery in Bali, Indonesia" />
-                </div>
-
-            </section>
-
-            {/* DUBAI */}
-            <section className="destination-section">
-
-                <div className="destination-image">
-                    <img src="/images/Dubai.avif" alt="Scenery in Dubai, United Arab Emirates" />
-                </div>
-
-                <div className="destination-info">
-                    <span className="destination-tag">
-                        EXPLORE THE UAE
-                    </span>
-
-                    <h2>Discover Dubai</h2>
-
-                    <p>
-                        Dubai brings together striking modern architecture,
-                        desert landscapes and a lively waterfront.
-                    </p>
-
-                    <h3>About Dubai</h3>
-
-                    <p>
-                        Explore the city’s landmarks, traditional markets
-                        and nearby desert attractions.
-                    </p>
-
-                    <div className="destination-details">
-                        <p>📍 Location: Dubai, United Arab Emirates</p>
-                        <p>☀️ Best time: November – March</p>
-                        <p>🏖️ Activities: City tours, shopping, desert trips</p>
-                    </div>
-                </div>
-
-            </section>
-
-            {/* MALDIVES */}
-            <section className="destination-section">
-
-                <div className="destination-image">
-                    <img
-                        src="/images/Maldives.avif" alt="Scenery in the Maldives" />
-                </div>
-
-                <div className="destination-info">
-                    <span className="destination-tag">
-                        EXPLORE THE MALDIVES
-                    </span>
-
-                    <h2>Discover the Maldives</h2>
-
-                    <p>
-                        The Maldives is known for clear turquoise water,
-                        coral reefs and peaceful island scenery.
-                    </p>
-
-                    <h3>About the Maldives</h3>
-
-                    <p>
-                        Enjoy a relaxing island escape with opportunities
-                        for snorkeling, diving and exploring the coast.
-                    </p>
-
-                    <div className="destination-details">
-                        <p>📍 Location: Maldives</p>
-                        <p>☀️ Best time: November – April</p>
-                        <p>🏖️ Activities: Snorkeling, diving, island stays</p>
-                    </div>
-                </div>
-
-            </section>
-
-            {/* PARIS */}
-            <section className="destination-section">
-
-                <div className="destination-image">
-                    <img src="/images/Paris.avif" alt="Scenery in Paris, France" />
-                </div>
-
-                <div className="destination-info">
-                    <span className="destination-tag">
-                        EXPLORE FRANCE
-                    </span>
-
-                    <h2>Discover Paris</h2>
-
-                    <p>
-                        Paris is celebrated for its historic landmarks,
-                        elegant streets and distinctive café culture.
-                    </p>
-
-                    <h3>About Paris</h3>
-
-                    <p>
-                        Visit world-famous sights, explore neighborhood
-                        markets and enjoy the city’s art and architecture.
-                    </p>
-
-                    <div className="destination-details">
-                        <p>📍 Location: Paris, France</p>
-                        <p>☀️ Best time: April – June, September – October</p>
-                        <p>🏖️ Activities: Sightseeing, museums, dining</p>
-                    </div>
-                </div>
-
-            </section>
-        </>
-    )
+            <div className="destination-discover">
+              <span>MAKE YOUR NEXT JOURNEY UNFORGETTABLE</span>
+              <span className="destination-number">
+                DESTINATION 0{index + 1}
+              </span>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  )
 }
 
 export default InfoAndImage
