@@ -5,6 +5,7 @@ import TravelHero from './assets/components/TravelHero.jsx';
 import TravelDetails from './assets/components/TravelDetails.jsx';
 import Footer from '../src/assets/components/Footer.jsx'
 import BookingForm from './assets/components/BookingForm.jsx';
+import ClientFeedback from './assets/components/ClientFeedback.jsx'; 
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Navbar />
       <TravelHero />
       <TravelDetails />
+      <ClientFeedback />
       <main>
         <BookingForm />
       </main>
