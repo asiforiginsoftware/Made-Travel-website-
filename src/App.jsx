@@ -1,29 +1,47 @@
-import { BrowserRouter } from 'react-router-dom';
-import './App.css'
-import Navbar from './assets/components/navbar.jsx'
-import TravelHero from './assets/components/TravelHero.jsx';
-import TravelDetails from './assets/components/TravelDetails.jsx';
-import Footer from '../src/assets/components/Footer.jsx'
-import BookingForm from './assets/components/BookingForm.jsx';
-import ClientFeedback from './assets/components/ClientFeedback.jsx'; 
-import HolidaySection from './assets/components/HolidaySection.jsx';
+import './App.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
+import Navbar from './assets/components/navbar.jsx';
+import TravelHero from './assets/components/TravelHero.jsx';
+import TripDetails from '../src/assets/components/TravelDetails.jsx';
+import Footer from './assets/components/Footer.jsx';
+import AboutPage from './assets/components/AboutPage.jsx';
+import ClientFeedback from './assets/components/ClientFeedback.jsx';
+import BookingForm from './assets/components/BookingForm.jsx';
+import UpcomingTrips from './assets/components/UpcomingTrips.jsx';
+import HolidaySection from './assets/components/HolidaySection.jsx';
+import PopularPackages from './assets/components/PopularPackages.jsx';
+
+
+
+
+function Home() {
+  return (
+    <>
+      <TravelHero />
+      <BookingForm />
+      <TripDetails />
+      <HolidaySection />
+      <UpcomingTrips />
+      <ClientFeedback /> 
+      <PopularPackages />
+      
+    </>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
-
       <Navbar />
-      <TravelHero />
-      <TravelDetails />
-      <HolidaySection />
-      <ClientFeedback />
-      <main>
-        <BookingForm />
-      </main>
+      
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+      </Routes>
 
       <Footer />
-
     </BrowserRouter>
   );
 }

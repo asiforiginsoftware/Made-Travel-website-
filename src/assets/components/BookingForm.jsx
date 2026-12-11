@@ -174,6 +174,9 @@ function BookingPopup() {
               <option value="Kerala">Kerala</option>
               <option value="Manali">Manali</option>
               <option value="Singapore">Singapore</option>
+              <option value="Thailand">Thailand</option>
+              <option value="Europe">Europe</option>
+              <option value="Umrah">Umrah</option>
             </select>
           </div>
 
