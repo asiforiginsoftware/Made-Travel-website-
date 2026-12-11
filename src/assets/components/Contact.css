@@ -1,0 +1,128 @@
+
+.contact-hero {
+  width: 100%;
+  min-height: 680px;
+
+  background-image: url("../Contact.Us.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 80px 9%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.contact-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(3, 14, 29, 0.08) 0%,
+    rgba(3, 14, 29, 0.35) 45%,
+    rgba(3, 14, 29, 0.88) 100%
+  );
+}
+
+/* Right side content */
+.contact-content {
+  position: relative;
+  z-index: 2;
+
+  width: 50%;
+  max-width: 650px;
+  margin-left: auto;
+
+  color: white;
+  text-align: left;
+}
+
+/* Small heading */
+.contact-tag {
+  display: inline-block;
+  color: #ffbd45;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+/* Main heading */
+.contact-content h1 {
+  color: white;
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 800;
+  line-height: 1.12;
+  margin: 0 0 24px;
+}
+
+/* Subtitle */
+.contact-content h2 {
+  color: white;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+/* Description */
+.contact-content p {
+  color: #edf2f7;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-top: 22px;
+}
+
+/* Button */
+.contact-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 30px;
+
+  background: #f5ad28;
+  color: #17202a;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 50px;
+  transition: 0.3s ease;
+}
+
+.contact-button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .contact-hero {
+    min-height: 650px;
+    justify-content: center;
+    padding: 60px 7%;
+    background-position: center;
+  }
+
+  .contact-overlay {
+    background: rgba(3, 14, 29, 0.65);
+  }
+
+  .contact-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .contact-content h1 {
+    font-size: 42px;
+  }
+
+  .contact-content h2 {
+    font-size: 20px;
+  }
+}

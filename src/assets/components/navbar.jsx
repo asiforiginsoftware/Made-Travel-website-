@@ -11,7 +11,7 @@ function Navbar() {
     { name: 'Destinations', link: '/#destinations' },
     { name: 'Packages', link: '/#packages' },
     { name: 'About Us', link: '/about' },
-    { name: 'Contact', link: '/#contact' },
+    { name: 'Contact', link: '/contact' },
   ];
 
   // Open Booking Popup
