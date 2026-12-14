@@ -41,16 +41,13 @@ function AboutPage() {
                         We Make Your <span>Travel Dreams</span> Come True
                     </h2>
                     <p>
-                        Welcome to Mumbai Made Travel & Explore, your trusted
-                        travel partner for discovering beautiful destinations
-                        around the world.
+                        Welcome to **Mumbai Made Travel & Explore**, your trusted partner in creating unforgettable travel experiences around the world.
+
+                        We believe travel is more than just visiting destinations. It's about exploring new cultures, discovering hidden gems, embracing exciting adventures, connecting with people, and creating memories that last a lifetime.
+
+                        Whether you're seeking relaxation, adventure, or a journey of discovery, we're here to make every trip special, seamless, and truly memorable.
                     </p>
-                    <p>
-                        We believe travelling is more than visiting places.
-                        It is about experiencing new cultures, meeting people,
-                        discovering adventures and creating memories that
-                        last forever.
-                    </p>
+                    
 
                     <div className="about-features">
                         <div>✓ Customized Travel Packages</div>
