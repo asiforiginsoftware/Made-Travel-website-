@@ -19,4 +19,6 @@ Route::get('/user', function (Request $request) {
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
     Route::get('/packages', [TourPackageController::class, 'adminIndex']);
     Route::post('/packages', [TourPackageController::class, 'store']);
+    Route::put('/packages/{tourPackage}', [TourPackageController::class, 'update']);
+    Route::delete('/packages/{tourPackage}', [TourPackageController::class, 'destroy']);
 });

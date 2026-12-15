@@ -30,6 +30,8 @@ function AdminDashboard() {
   const [formData, setFormData] = useState(initialForm);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [editingPackageId, setEditingPackageId] = useState(null);
+  const [deletingPackageId, setDeletingPackageId] = useState(null);
   const [accessDenied, setAccessDenied] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -91,6 +93,33 @@ function AdminDashboard() {
     }));
   }
 
+  function startEditing(item) {
+    setEditingPackageId(item.id);
+    setFormData({
+      title: item.title,
+      country: item.country,
+      category: item.category,
+      days: String(item.days),
+      price: String(item.price),
+      old_price:
+        item.old_price === null || item.old_price === undefined
+          ? ""
+          : String(item.old_price),
+      image_url: item.image_url || "",
+      description: item.description,
+      is_published: item.is_published,
+    });
+    setError("");
+    setMessage("");
+  }
+
+  function cancelEditing() {
+    setEditingPackageId(null);
+    setFormData(initialForm);
+    setError("");
+    setMessage("");
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     setSubmitting(true);
@@ -98,15 +127,21 @@ function AdminDashboard() {
     setMessage("");
 
     try {
-      const response = await fetchWithCsrf("/api/admin/packages", {
-        method: "POST",
+      const isEditing = editingPackageId !== null;
+      const response = await fetchWithCsrf(
+        isEditing
+          ? `/api/admin/packages/${editingPackageId}`
+          : "/api/admin/packages",
+        {
+          method: isEditing ? "PUT" : "POST",
         body: JSON.stringify({
           ...formData,
           days: Number(formData.days),
           price: Number(formData.price),
           old_price: formData.old_price ? Number(formData.old_price) : null,
         }),
-      });
+        }
+      );
       const result = await response.json();
 
       if (response.status === 401) {
@@ -121,20 +156,81 @@ function AdminDashboard() {
         const validationMessage = result.errors
           ? Object.values(result.errors).flat()[0]
           : result.message;
-        throw new Error(validationMessage || "Could not create package.");
+        throw new Error(
+          validationMessage ||
+            `Could not ${isEditing ? "update" : "create"} package.`
+        );
       }
 
-      setPackages((current) => [result.data, ...current]);
+      if (isEditing) {
+        setPackages((current) =>
+          current.map((item) =>
+            item.id === editingPackageId ? result.data : item
+          )
+        );
+        setEditingPackageId(null);
+      } else {
+        setPackages((current) => [result.data, ...current]);
+      }
+
       setFormData(initialForm);
       setMessage(result.message);
     } catch (submitError) {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "Could not create package."
+          : "Could not save package."
       );
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleDelete(item) {
+    if (!window.confirm(`Delete "${item.title}"? This cannot be undone.`)) {
+      return;
+    }
+
+    setDeletingPackageId(item.id);
+    setError("");
+    setMessage("");
+
+    try {
+      const response = await fetchWithCsrf(
+        `/api/admin/packages/${item.id}`,
+        {
+          method: "DELETE",
+          body: JSON.stringify({}),
+        }
+      );
+      const result = await response.json();
+
+      if (response.status === 401) {
+        navigate("/login", {
+          replace: true,
+          state: { from: location.pathname },
+        });
+        return;
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Could not delete package.");
+      }
+
+      setPackages((current) => current.filter((entry) => entry.id !== item.id));
+      if (editingPackageId === item.id) {
+        setEditingPackageId(null);
+        setFormData(initialForm);
+      }
+      setMessage(result.message);
+    } catch (deleteError) {
+      setError(
+        deleteError instanceof Error
+          ? deleteError.message
+          : "Could not delete package."
+      );
+    } finally {
+      setDeletingPackageId(null);
     }
   }
 
@@ -196,7 +292,7 @@ function AdminDashboard() {
 
         <div className="admin-content">
           <form className="admin-form" onSubmit={handleSubmit}>
-            <h2>Add a tour package</h2>
+            <h2>{editingPackageId ? "Edit package" : "Add a tour package"}</h2>
 
             <div className="admin-form-grid">
               <label>
@@ -315,8 +411,22 @@ function AdminDashboard() {
             </label>
 
             <button className="admin-submit" type="submit" disabled={submitting}>
-              {submitting ? "Saving package..." : "Add package"}
+              {submitting
+                ? "Saving package..."
+                : editingPackageId
+                  ? "Save changes"
+                  : "Add package"}
             </button>
+            {editingPackageId !== null && (
+              <button
+                className="admin-cancel-edit"
+                type="button"
+                onClick={cancelEditing}
+                disabled={submitting}
+              >
+                Cancel edit
+              </button>
+            )}
           </form>
 
           <section className="admin-package-list">
@@ -333,7 +443,7 @@ function AdminDashboard() {
               <ul>
                 {packages.map((item) => (
                   <li key={item.id}>
-                    <div>
+                    <div className="admin-package-details">
                       <strong>{item.title}</strong>
                       <span>
                         {item.category} · {item.country} · {item.days} days
@@ -342,6 +452,24 @@ function AdminDashboard() {
                     <span className={item.is_published ? "admin-status-live" : "admin-status-draft"}>
                       {item.is_published ? "Published" : "Draft"}
                     </span>
+                    <div className="admin-package-actions">
+                      <button
+                        type="button"
+                        className="admin-package-edit"
+                        onClick={() => startEditing(item)}
+                        disabled={submitting || deletingPackageId !== null}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-package-delete"
+                        onClick={() => handleDelete(item)}
+                        disabled={deletingPackageId !== null || submitting}
+                      >
+                        {deletingPackageId === item.id ? "Deleting..." : "Delete"}
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>

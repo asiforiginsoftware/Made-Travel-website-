@@ -158,6 +158,53 @@
   opacity: 0.65;
 }
 
+.admin-cancel-edit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  border: 1px solid #dcdbe4;
+  border-radius: 9px;
+  background: #fff;
+  color: #454256;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-package-details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-package-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.admin-package-actions button {
+  padding: 7px 10px;
+  border: 1px solid #dcdbe4;
+  border-radius: 7px;
+  background: #fff;
+  color: #252238;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-package-actions .admin-package-delete {
+  border-color: #f0c7c4;
+  color: #b42318;
+}
+
+.admin-package-actions button:disabled,
+.admin-cancel-edit:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .admin-list-heading {
   margin-bottom: 4px;
 }
@@ -293,6 +340,18 @@
   .admin-form,
   .admin-package-list {
     padding: 18px 14px;
+  }
+
+  .admin-package-list li {
+    flex-wrap: wrap;
+  }
+
+  .admin-package-details {
+    flex: 1 1 60%;
+  }
+
+  .admin-package-actions {
+    margin-left: auto;
   }
 
   .admin-form-grid {
