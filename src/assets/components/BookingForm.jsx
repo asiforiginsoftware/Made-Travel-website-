@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react';
+import { fetchWithCsrf } from '../../api';
 import './BookingForm.css';
 
 const initialFormData = {
@@ -98,7 +99,7 @@ function BookingPopup() {
     setError(false);
   }
 
-  // SUBMIT BOOKING TO THE BACKEND
+  // SAVE BOOKING REQUEST THROUGH THE LARAVEL API
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -107,20 +108,22 @@ function BookingPopup() {
     setError(false);
 
     try {
-      const response = await fetch(
-        'http://localhost/backend/submit.php',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(formData)
-        }
-      );
+      const response = await fetchWithCsrf('/api/bookings', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          destination: formData.destination,
+          travel_date: formData.travelDate,
+          travelers: formData.travelers,
+          package_type: formData.packageType
+        })
+      });
 
       const result = await response.json();
       if (!response.ok || !result.success) {
-        throw new Error(result.message || 'Booking failed.');
+        throw new Error(result.message || 'Booking could not be saved.');
       }
 
       setSubmitted(true);
@@ -128,9 +131,11 @@ function BookingPopup() {
       console.error('Booking submission error:', err);
       setError(true);
       setMessage(
-        err instanceof Error
+        err instanceof TypeError
+          ? 'Could not connect to the booking service. Check that the Laravel API and MySQL are running.'
+          : err instanceof Error
           ? err.message
-          : 'We could not save your request. Please try again.'
+          : 'We could not save your booking. Please try again.'
       );
     } finally {
       setLoading(false);
@@ -290,7 +295,7 @@ function BookingPopup() {
                 <option value="3">3 Travelers</option>
                 <option value="4">4 Travelers</option>
                 <option value="5">5 Travelers</option>
-                <option value="6+">6+ Travelers</option>
+                <option value="6">6+ Travelers</option>
               </select>
             </div>
 

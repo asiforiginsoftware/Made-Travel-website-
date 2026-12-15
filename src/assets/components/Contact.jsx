@@ -10,7 +10,7 @@ function Contact() {
 
         <div className="contact-content">
           <span className="contact-tag">
-            Welcome To Mumbai Made Tour And Travel....
+            Welcome Mumbai Made Tour And Travel....
           </span>
 
           <h1>Contact Mumbai Made Travels</h1>

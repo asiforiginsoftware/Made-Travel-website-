@@ -6,8 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
-        'name',
+        'full_name',
         'email',
         'phone',
         'destination',

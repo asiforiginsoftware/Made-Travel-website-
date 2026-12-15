@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import './Destinations.css';
 
 const destinations = [
@@ -68,6 +67,17 @@ function Destinations() {
     return matchesSearch && matchesCategory;
   });
 
+  function openBooking(place) {
+    window.dispatchEvent(
+      new CustomEvent('open-booking', {
+        detail: {
+          destination: place.name,
+          packageType: place.country === 'India' ? 'Domestic' : 'International'
+        }
+      })
+    );
+  }
+
   return (
     <main className="destinations-page">
 
@@ -123,7 +133,20 @@ function Destinations() {
         <div className="destination-grid">
           {filteredDestinations.length > 0 ? (
             filteredDestinations.map((place) => (
-              <article className="destination-card" key={place.slug}>
+              <article
+                className="destination-card"
+                key={place.slug}
+                role="button"
+                tabIndex={0}
+                aria-label={`Book a trip to ${place.name}`}
+                onClick={() => openBooking(place)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openBooking(place);
+                  }
+                }}
+              >
                 <div className="destination-image">
                   <img src={place.image} alt={place.name} loading="lazy" />
                   <span>{place.category}</span>
@@ -134,9 +157,9 @@ function Destinations() {
                   <h3>{place.name}</h3>
                   <p>{place.description}</p>
 
-                  <Link to={`/destinations/${place.slug}`}>
-                    Explore Details ↗
-                  </Link>
+                  <span className="destination-booking-link">
+                    Book this destination ↗
+                  </span>
                 </div>
               </article>
             ))

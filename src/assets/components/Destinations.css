@@ -218,9 +218,15 @@
   background: #ffffff;
   border: 1px solid #edf0e9;
   border-radius: 20px;
+  cursor: pointer;
   transition:
     transform 0.4s ease,
     box-shadow 0.4s ease;
+}
+
+.destination-card:focus-visible {
+  outline: 3px solid #829d00;
+  outline-offset: 4px;
 }
 
 .destination-card:hover {
@@ -294,9 +300,9 @@
   margin: 0 0 23px;
 }
 
-/* EXPLORE LINK */
+/* BOOKING CTA */
 
-.destination-info a {
+.destination-booking-link {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -309,7 +315,7 @@
   transition: color 0.3s ease;
 }
 
-.destination-info a:hover {
+.destination-card:hover .destination-booking-link {
   color: #83a500;
 }
 

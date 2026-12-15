@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Booking;
+use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
@@ -13,18 +13,20 @@ class BookingController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email',
             'phone' => 'required|string|max:20',
-            'destination' => 'required|string',
+            'destination' => 'required|string|max:255',
             'travel_date' => 'required|date',
-            'travelers' => 'required|integer|min:1',
-            'package_type' => 'required|string',
+            'travelers' => 'required|integer|min:1|max:20',
+            'package_type' => 'required|string|max:255',
         ]);
 
-        $booking = Booking::create($data);
+        $data['full_name'] = $data['name'];
+        unset($data['name']);
+
+        Booking::create($data);
 
         return response()->json([
             'success' => true,
             'message' => 'Booking submitted successfully!',
-            'data' => $booking
         ], 201);
     }
 }
