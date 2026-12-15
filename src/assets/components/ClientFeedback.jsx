@@ -5,35 +5,35 @@ const clients = [
     {
         name: "Asaduddin Owaisi",
         role: "Politician",
-        image: "asad.webp",
+        image: "/asad.webp",
         feedback:
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     },
     {
         name: "Hafeez Contractor",
         role: "Top Architect",
-        image: "hafeez.webp",
+        image: "/hafeez.webp",
         feedback:
             "Amazing experience! The entire journey was perfectly organized. The team was professional, friendly and helpful throughout my trip.",
     },
     {
         name: "Shah Rukh Khan",
         role: "Actor",
-        image: "srk.webp",
+        image: "/srk.webp",
         feedback:
             "Everything was wonderful. The service was excellent and the experience exceeded my expectations. I would definitely recommend it.",
     },
     {
         name: "Anant Ambani",
         role: "Businessman",
-        image: "anant.webp",
+        image: "/anant.webp",
         feedback:
             "A fantastic experience from beginning to end. Everything was smooth, comfortable and professionally managed.",
     },
     {
         name: "Sabitha Indra Reddy",
         role: "Education minister",
-        image: "savitha.webp",
+        image: "/savitha.webp",
         feedback:
             "One of the best experiences I have ever had. Great planning, beautiful destinations and excellent customer support.",
     },
