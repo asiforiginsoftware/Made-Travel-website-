@@ -56,6 +56,9 @@ function Navbar() {
         >
           Book a Trip ↗
         </button>
+        <Link to="/login" className="login-nav-btn">
+          Login
+        </Link>
       </div>
     </header>
   );

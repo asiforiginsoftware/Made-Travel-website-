@@ -1,6 +1,5 @@
 
 import { useEffect, useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
 import './BookingForm.css';
 
 const initialFormData = {
@@ -99,47 +98,40 @@ function BookingPopup() {
     setError(false);
   }
 
-  // SUBMIT BOOKING THROUGH EMAILJS
+  // SUBMIT BOOKING TO THE BACKEND
   async function handleSubmit(event) {
     event.preventDefault();
-
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-    if (!serviceId || !templateId || !publicKey) {
-      setError(true);
-      setMessage(
-        'EmailJS is not configured. Please check your environment settings.'
-      );
-      return;
-    }
 
     setLoading(true);
     setMessage('');
     setError(false);
 
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
+      const response = await fetch(
+        'http://localhost/backend/submit.php',
         {
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          phone: formData.phone.trim(),
-          destination: formData.destination,
-          travelDate: formData.travelDate,
-          travelers: formData.travelers,
-          packageType: formData.packageType
-        },
-        { publicKey }
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        }
       );
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Booking failed.');
+      }
 
       setSubmitted(true);
     } catch (err) {
-      console.error('EmailJS booking error:', err);
+      console.error('Booking submission error:', err);
       setError(true);
-      setMessage('We could not send your request. Please try again.');
+      setMessage(
+        err instanceof Error
+          ? err.message
+          : 'We could not save your request. Please try again.'
+      );
     } finally {
       setLoading(false);
     }
@@ -240,6 +232,23 @@ function BookingPopup() {
                 required
               >
                 <option value="">Choose destination</option>
+                {formData.destination &&
+                  ![
+                    'Bali',
+                    'Dubai',
+                    'Maldives',
+                    'Goa',
+                    'Kerala',
+                    'Manali',
+                    'Singapore',
+                    'Thailand',
+                    'Europe',
+                    'Umrah'
+                  ].includes(formData.destination) && (
+                    <option value={formData.destination}>
+                      {formData.destination}
+                    </option>
+                  )}
                 <option value="Bali">Bali</option>
                 <option value="Dubai">Dubai</option>
                 <option value="Maldives">Maldives</option>
@@ -293,6 +302,18 @@ function BookingPopup() {
                 value={formData.packageType}
                 onChange={handleChange}
               >
+                {formData.packageType &&
+                  ![
+                    'Domestic',
+                    'International',
+                    'Honeymoon',
+                    'Family',
+                    'Umrah'
+                  ].includes(formData.packageType) && (
+                    <option value={formData.packageType}>
+                      {formData.packageType}
+                    </option>
+                  )}
                 <option value="Domestic">Domestic Tour</option>
                 <option value="International">International Tour</option>
                 <option value="Honeymoon">Honeymoon Package</option>

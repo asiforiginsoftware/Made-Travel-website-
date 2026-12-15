@@ -1,0 +1,116 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 20px;
+  background: #fff8dc;
+}
+
+.login-box {
+  width: min(100%, 520px);
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0002;
+}
+
+.login-box h1 {
+  color: #f7b500;
+  text-align: center;
+}
+
+.register-intro {
+  margin-top: 8px;
+  text-align: center;
+  color: #555;
+}
+
+.register-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.login-box label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  box-sizing: border-box;
+  border: 1px solid #d8d8d8;
+  border-radius: 7px;
+}
+
+.register-message {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.register-message.error {
+  color: #b42318;
+}
+
+.register-message.success {
+  color: #16803c;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  color: #555;
+  text-align: center;
+}
+
+.auth-switch button {
+  margin-left: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #8a6500;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-switch button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.register-submit {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  background: #f7b500;
+  border: none;
+  color: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.register-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  .login-box {
+    padding: 28px 22px;
+  }
+
+  .register-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field-full {
+    grid-column: auto;
+  }
+}
