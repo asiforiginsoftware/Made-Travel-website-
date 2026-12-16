@@ -475,3 +475,38 @@ footer {
 .destination-photo p {
   color: gray;
 }
+
+.admin-auth-gate {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: #f7f8fa;
+  color: #172033;
+  text-align: center;
+}
+
+.admin-auth-gate h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.admin-auth-gate p {
+  margin: 0;
+  color: #526071;
+}
+
+.admin-auth-gate a,
+.admin-auth-gate button {
+  color: #087c50;
+  font-weight: 700;
+}
+
+.admin-auth-gate button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #e1f8ed;
+}

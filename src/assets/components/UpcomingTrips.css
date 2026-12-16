@@ -95,6 +95,20 @@
     padding-top: 43px;
 }
 
+.trips-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    color: #777777;
+    font-size: 15px;
+    text-align: center;
+}
+
+.trips-state-error {
+    color: #b42323;
+}
+
 .trips-slider {
     display: flex;
     gap: 25px;
@@ -358,6 +372,10 @@
 
     .trips-slider-area {
         padding-top: 10px;
+    }
+
+    .trips-state {
+        min-height: 180px;
     }
 }
 

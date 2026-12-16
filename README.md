@@ -11,12 +11,16 @@ php artisan migrate
 php artisan serve --host=localhost --port=8000
 ```
 
-In another terminal, run the React app with `npm run dev`. The frontend defaults
-to the Laravel API at the same hostname on port `8000`. Set
-`VITE_LARAVEL_API_URL` in the frontend environment if Laravel runs elsewhere;
-keep the frontend and API on the same hostname so Sanctum session cookies work.
+In another terminal, run the React app with `npm run dev`. During development,
+the frontend defaults to the Laravel API at the same hostname on port `8000`.
+In production it defaults to the same origin as the website; if Laravel runs at
+a different URL, set `VITE_LARAVEL_API_URL` in the frontend environment to the
+Laravel API origin (for example, `https://example.com`). Set
+`CORS_ALLOWED_ORIGINS` in `travel-api/.env` to the comma-separated frontend
+origins that should be allowed (for example, `https://example.com`). Keep the
+frontend and API on the same hostname so Sanctum session cookies work.
 
-## Admin package dashboard
+## Admin dashboard
 
 Register the account you want to use as an administrator, then promote it from
 the `travel-api` directory:
@@ -26,9 +30,12 @@ php artisan tinker
 ```
 
 In Tinker, run `App\Models\User::where('email', 'your-email@example.com')->update(['is_admin' => true]);`.
-Sign in through the website's Login button; administrator accounts are sent to
-`/admin`. The dashboard lets admins create categorized tour packages and publish
-them to the Packages section. Regular accounts cannot create packages.
+Run `php artisan migrate` after pulling changes to create the attestation and
+upcoming trip tables. Sign in through the website's Login button; administrator
+accounts are sent to `/admin`. The dashboard lets admins manage document
+attestations and upcoming trips. Saved upcoming trips (name, location, price,
+and image URL) appear in the website's Upcoming Trips section. Non-admin
+accounts cannot manage these records.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

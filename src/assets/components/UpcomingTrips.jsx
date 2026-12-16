@@ -1,53 +1,57 @@
 
 import { useEffect, useRef, useState } from "react";
+import { apiBaseUrl, fetchApi } from "../../api";
 import "./UpcomingTrips.css";
 
-const trips = [
-    {
-        id: 1,
-        title: "Island Wilderness",
-        location: "Himalayan Mountains",
-        price: "₹19,999",
-        image:
-            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=90",
-    },
-    {
-        id: 2,
-        title: "Bengal Wild Escape",
-        location: "Ranthambore, India",
-        price: "₹14,999",
-        image:
-            "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=90",
-    },
-    {
-        id: 3,
-        title: "Island Paradise",
-        location: "Tropical Islands",
-        price: "₹24,999",
-        image:
-            "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=90",
-    },
-    {
-        id: 4,
-        title: "Desert Adventure",
-        location: "Dubai Desert",
-        price: "₹17,999",
-        image:
-            "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=90",
-    },
-    {
-        id: 5,
-        title: "Forest Adventure",
-        location: "Green Wilderness",
-        price: "₹12,999",
-        image:
-            "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=90",
-    },
-];
+const currency = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+});
 
 function UpcomingTrips({ onViewDetails, onViewAll }) {
     const sliderRef = useRef(null);
     const [isPaused, setIsPaused] = useState(false);
+    const [trips, setTrips] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        let active = true;
+
+        async function loadTrips() {
+            try {
+                const response = await fetchApi(`${apiBaseUrl}/api/upcoming-trips`, {
+                    headers: { Accept: "application/json" },
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Could not load upcoming trips.");
+                }
+                if (!Array.isArray(result)) {
+                    throw new Error("The API returned an invalid upcoming trips list.");
+                }
+
+                if (active) setTrips(result);
+            } catch (loadError) {
+                if (active) {
+                    setError(
+                        loadError instanceof Error
+                            ? loadError.message
+                            : "Could not load upcoming trips."
+                    );
+                }
+            } finally {
+                if (active) setLoading(false);
+            }
+        }
+
+        loadTrips();
+        return () => {
+            active = false;
+        };
+    }, []);
 
     // Move the carousel by one card
     const moveSlider = (direction = 1) => {
@@ -70,7 +74,7 @@ function UpcomingTrips({ onViewDetails, onViewAll }) {
 
     // Automatically slide every 4.5 seconds
     useEffect(() => {
-        if (isPaused) return;
+        if (isPaused || trips.length < 2) return undefined;
 
         const interval = setInterval(() => {
             const slider = sliderRef.current;
@@ -95,7 +99,7 @@ function UpcomingTrips({ onViewDetails, onViewAll }) {
         }, 4500);
 
         return () => clearInterval(interval);
-    }, [isPaused]);
+    }, [isPaused, trips.length]);
 
     const handleDetails = (trip) => {
         if (onViewDetails) {
@@ -148,75 +152,86 @@ function UpcomingTrips({ onViewDetails, onViewAll }) {
 
                 {/* RIGHT CAROUSEL */}
                 <div className="trips-slider-area">
-                    <div
-                        className="trips-slider"
-                        ref={sliderRef}
-                        onMouseEnter={() => setIsPaused(true)}
-                        onMouseLeave={() => setIsPaused(false)}
-                        onFocusCapture={() => setIsPaused(true)}
-                        onBlurCapture={() => setIsPaused(false)}
-                    >
-                        {trips.map((trip, index) => (
-                            <article
-                                className="trip-card"
-                                key={trip.id}
-                                style={{ "--card-delay": `${index * 150}ms` }}
+                    {loading ? (
+                        <p className="trips-state">Loading upcoming trips...</p>
+                    ) : error ? (
+                        <p className="trips-state trips-state-error" role="alert">
+                            {error}
+                        </p>
+                    ) : trips.length === 0 ? (
+                        <p className="trips-state">New trips are coming soon.</p>
+                    ) : (
+                        <>
+                            <div
+                                className="trips-slider"
+                                ref={sliderRef}
+                                onMouseEnter={() => setIsPaused(true)}
+                                onMouseLeave={() => setIsPaused(false)}
+                                onFocusCapture={() => setIsPaused(true)}
+                                onBlurCapture={() => setIsPaused(false)}
                             >
-                                <img
-                                    className="trip-image"
-                                    src={trip.image}
-                                    alt={trip.title}
-                                    loading="lazy"
-                                />
+                                {trips.map((trip, index) => (
+                                    <article
+                                        className="trip-card"
+                                        key={trip.id}
+                                        style={{ "--card-delay": `${index * 150}ms` }}
+                                    >
+                                        <img
+                                            className="trip-image"
+                                            src={trip.image_url}
+                                            alt={trip.title}
+                                            loading="lazy"
+                                        />
 
-                                <div className="trip-overlay"></div>
+                                        <div className="trip-overlay"></div>
 
-                                <div className="trip-card-content">
-                                    <span className="trip-location">
-                                        {trip.location}
-                                    </span>
+                                        <div className="trip-card-content">
+                                            <span className="trip-location">
+                                                {trip.location}
+                                            </span>
 
-                                    <h3>{trip.title}</h3>
+                                            <h3>{trip.title}</h3>
+                                        </div>
+
+                                        <button
+                                            className="trip-details-button"
+                                            onClick={() => handleDetails(trip)}
+                                        >
+                                            View
+                                            <br />
+                                            Details
+                                            <span>↗</span>
+                                        </button>
+
+                                        <div className="trip-price">
+                                            <small>FROM</small>
+                                            <strong>{currency.format(Number(trip.price))}</strong>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+
+                            <div className="trips-slider-controls">
+                                <span>DISCOVER YOUR NEXT JOURNEY</span>
+
+                                <div className="trips-arrows">
+                                    <button
+                                        aria-label="Previous trips"
+                                        onClick={() => moveSlider(-1)}
+                                    >
+                                        ←
+                                    </button>
+
+                                    <button
+                                        aria-label="Next trips"
+                                        onClick={() => moveSlider(1)}
+                                    >
+                                        →
+                                    </button>
                                 </div>
-
-                                <button
-                                    className="trip-details-button"
-                                    onClick={() => handleDetails(trip)}
-                                >
-                                    View
-                                    <br />
-                                    Details
-                                    <span>↗</span>
-                                </button>
-
-                                <div className="trip-price">
-                                    <small>FROM</small>
-                                    <strong>{trip.price}</strong>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-
-                    {/* SLIDER CONTROLS */}
-                    <div className="trips-slider-controls">
-                        <span>DISCOVER YOUR NEXT JOURNEY</span>
-
-                        <div className="trips-arrows">
-                            <button
-                                aria-label="Previous trips"
-                                onClick={() => moveSlider(-1)}
-                            >
-                                ←
-                            </button>
-
-                            <button
-                                aria-label="Next trips"
-                                onClick={() => moveSlider(1)}
-                            >
-                                →
-                            </button>
-                        </div>
-                    </div>
+                            </div>
+                        </>
+                    )}
                 </div>
 
             </div>

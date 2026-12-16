@@ -85,19 +85,12 @@ function Footer() {
           © Copyright 2026 Mumbai Made
         </p>
 
-        <nav className="footer-links" style={{ alignItems: "center" }}>
-          <a href="/">Home</a>
-          <a href="/about">About Us</a>
-          <a href="/destination">Destination</a>
-          <a href="/package">Packages</a>
-          <a href="/contact">Contact</a>
-        </nav>
 
         <div className="footer-socials">
-          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="Instagram">🅾 Instagram</a>
           <a href="#" aria-label="X">𝕏</a>
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="Facebook">ⓕ FaceBook</a>
+          <a href="#" aria-label="YouTube">▶ YouTube</a>
         </div>
 
         <button
