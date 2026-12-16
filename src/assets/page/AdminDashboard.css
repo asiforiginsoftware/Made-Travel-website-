@@ -385,6 +385,10 @@
   text-align: left;
 }
 
+.bookings-table {
+  min-width: 1100px;
+}
+
 .services-table th {
   background: #fafbfc;
   color: #182235;

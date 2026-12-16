@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AttestationServiceController;
 use App\Http\Controllers\BookingController;
@@ -21,6 +22,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/bookings', [AdminBookingController::class, 'index']);
     Route::get('/users', [AdminUserController::class, 'index']);
     Route::post('/users', [AdminUserController::class, 'store']);
     Route::get('/upcoming-trips', [UpcomingTripController::class, 'index']);

@@ -14,8 +14,10 @@ import {
   X,
   Menu,
   Users,
+  ClipboardList,
 } from "lucide-react";
 import { apiBaseUrl, fetchApi, fetchWithCsrf } from "../../api";
+import AdminBookings from "./AdminBookings";
 import AdminUpcomingTrips from "./AdminUpcomingTrips";
 import AdminUsers from "./AdminUsers";
 import "./AdminDashboard.css";
@@ -37,7 +39,7 @@ const formatCurrency = (amount) =>
 function AdminDashboard({ user }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [activeSection, setActiveSection] = useState("attestations");
+  const [activeSection, setActiveSection] = useState("bookings");
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -310,7 +312,18 @@ function AdminDashboard({ user }) {
             }}
           >
             <FileText size={19} />
-            <span>Document Attestations</span>
+            <span>DASHBOARD</span>
+          </button>
+          <button
+            className={`nav-item ${activeSection === "bookings" ? "active" : ""}`}
+            onClick={() => {
+              setActiveSection("bookings");
+              setShowModal(false);
+              setSidebarOpen(false);
+            }}
+          >
+            <ClipboardList size={19} />
+            <span>Bookings</span>
           </button>
           <button
             className={`nav-item ${activeSection === "upcoming-trips" ? "active" : ""}`}
@@ -363,7 +376,9 @@ function AdminDashboard({ user }) {
                 ? "Upcoming Trips"
                 : activeSection === "users"
                   ? "Users"
-                  : "Document Attestations"}
+                  : activeSection === "bookings"
+                    ? "Bookings"
+                    : "DASHBOARD"}
             </h3>
           </div>
 
@@ -408,7 +423,11 @@ function AdminDashboard({ user }) {
           </div>
         </header>
 
-        {activeSection === "attestations" ? (
+        {activeSection === "bookings" ? (
+          <div className="admin-content">
+            <AdminBookings />
+          </div>
+        ) : activeSection === "attestations" ? (
         <div className="admin-content">
           {error && (
             <p className="admin-alert admin-alert-error" role="alert">
@@ -475,7 +494,7 @@ function AdminDashboard({ user }) {
 
             <div className="section-heading">
               <div>
-                <h2>Document Attestations</h2>
+                <h2>Dashboard</h2>
                 <p>Manage attestation services across document types and embassies.</p>
               </div>
 
