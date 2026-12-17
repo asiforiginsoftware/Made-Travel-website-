@@ -13,7 +13,7 @@ export async function fetchApi(url, options) {
   } catch (error) {
     if (error instanceof TypeError) {
       throw new Error(
-        `Could not reach the Laravel API at ${apiBaseUrl}. Check that the API is running and that VITE_LARAVEL_API_URL is configured correctly.`,
+        `Could not reach the Laravel API at ${apiBaseUrl}. Run npm run dev from the project root to start the local API, or check VITE_LARAVEL_API_URL.`,
         { cause: error }
       );
     }

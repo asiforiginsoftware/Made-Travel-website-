@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AttestationServiceController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\TourPackageController;
 use App\Http\Controllers\UpcomingTripController;
 use Illuminate\Http\Request;
@@ -15,6 +16,7 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/bookings', [BookingController::class, 'store']);
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 Route::get('/packages', [TourPackageController::class, 'index']);
+Route::get('/destinations', [DestinationController::class, 'index']);
 Route::get('/upcoming-trips', [UpcomingTripController::class, 'index']);
 
 Route::get('/user', function (Request $request) {
@@ -37,4 +39,8 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('/packages', [TourPackageController::class, 'store']);
     Route::put('/packages/{tourPackage}', [TourPackageController::class, 'update']);
     Route::delete('/packages/{tourPackage}', [TourPackageController::class, 'destroy']);
+    Route::get('/destinations', [DestinationController::class, 'adminIndex']);
+    Route::post('/destinations', [DestinationController::class, 'store']);
+    Route::put('/destinations/{destination}', [DestinationController::class, 'update']);
+    Route::delete('/destinations/{destination}', [DestinationController::class, 'destroy']);
 });

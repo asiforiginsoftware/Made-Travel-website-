@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { apiBaseUrl, fetchApi, fetchWithCsrf } from "../../api";
 import AdminBookings from "./AdminBookings";
+import AdminDestinations from "./AdminDestinations";
 import AdminUpcomingTrips from "./AdminUpcomingTrips";
 import AdminUsers from "./AdminUsers";
 import "./AdminDashboard.css";
@@ -337,6 +338,17 @@ function AdminDashboard({ user }) {
             <span>Upcoming Trips</span>
           </button>
           <button
+            className={`nav-item ${activeSection === "destinations" ? "active" : ""}`}
+            onClick={() => {
+              setActiveSection("destinations");
+              setShowModal(false);
+              setSidebarOpen(false);
+            }}
+          >
+            <MapPin size={19} />
+            <span>Destinations</span>
+          </button>
+          <button
             className={`nav-item ${activeSection === "users" ? "active" : ""}`}
             onClick={() => {
               setActiveSection("users");
@@ -376,9 +388,11 @@ function AdminDashboard({ user }) {
                 ? "Upcoming Trips"
                 : activeSection === "users"
                   ? "Users"
-                  : activeSection === "bookings"
-                    ? "Bookings"
-                    : "DASHBOARD"}
+                  : activeSection === "destinations"
+                    ? "Destinations"
+                    : activeSection === "bookings"
+                      ? "Bookings"
+                      : "DASHBOARD"}
             </h3>
           </div>
 
@@ -585,6 +599,10 @@ function AdminDashboard({ user }) {
         ) : activeSection === "upcoming-trips" ? (
           <div className="admin-content">
             <AdminUpcomingTrips />
+          </div>
+        ) : activeSection === "destinations" ? (
+          <div className="admin-content">
+            <AdminDestinations />
           </div>
         ) : (
           <div className="admin-content">

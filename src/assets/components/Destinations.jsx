@@ -1,60 +1,50 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { apiBaseUrl } from '../../api';
 import './Destinations.css';
 
-const destinations = [
-  {
-    name: 'Bali',
-    country: 'Indonesia',
-    slug: 'bali',
-    category: 'Beaches',
-    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900',
-    description: 'Explore tropical beaches, beautiful temples and peaceful landscapes.'
-  },
-  {
-    name: 'Goa',
-    country: 'India',
-    slug: 'goa',
-    category: 'Beaches',
-    image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=900',
-    description: 'Discover golden beaches, coastal culture and exciting experiences.'
-  },
-  {
-    name: 'Maldives',
-    country: 'Indian Ocean',
-    slug: 'maldives',
-    category: 'Beaches',
-    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900',
-    description: 'Experience crystal-clear waters and unforgettable island escapes.'
-  },
-  {
-    name: 'Switzerland',
-    country: 'Europe',
-    slug: 'switzerland',
-    category: 'Mountains',
-    image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=900',
-    description: 'Explore breathtaking mountains and beautiful alpine villages.'
-  },
-  {
-    name: 'Dubai',
-    country: 'United Arab Emirates',
-    slug: 'dubai',
-    category: 'Cities',
-    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900',
-    description: 'Discover modern architecture and exciting desert adventures.'
-  },
-  {
-    name: 'Paris',
-    country: 'France',
-    slug: 'paris',
-    category: 'Cities',
-    image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900',
-    description: 'Experience iconic landmarks, beautiful streets and culture.'
-  }
-];
-
 function Destinations() {
+  const [destinations, setDestinations] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadDestinations() {
+      try {
+        const response = await fetch(`${apiBaseUrl}/api/destinations`, {
+          headers: { Accept: 'application/json' }
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Could not load destinations.');
+        }
+        if (!Array.isArray(result)) {
+          throw new Error('The API returned an invalid destination list.');
+        }
+
+        if (active) setDestinations(result);
+      } catch (loadError) {
+        if (active) {
+          setError(
+            loadError instanceof Error
+              ? loadError.message
+              : 'Could not load destinations.'
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadDestinations();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredDestinations = destinations.filter((place) => {
     const matchesSearch =
@@ -66,6 +56,10 @@ function Destinations() {
 
     return matchesSearch && matchesCategory;
   });
+  const categories = [
+    'All',
+    ...new Set(destinations.map((place) => place.category).filter(Boolean))
+  ];
 
   function openBooking(place) {
     window.dispatchEvent(
@@ -119,7 +113,7 @@ function Destinations() {
         />
 
         <div className="destination-filters">
-          {['All', 'Beaches', 'Mountains', 'Cities'].map((item) => (
+          {categories.map((item) => (
             <button
               key={item}
               className={category === item ? 'selected' : ''}
@@ -131,11 +125,15 @@ function Destinations() {
         </div>
 
         <div className="destination-grid">
-          {filteredDestinations.length > 0 ? (
+          {loading ? (
+            <p className="destination-no-results">Loading destinations...</p>
+          ) : error ? (
+            <p className="destination-no-results" role="alert">{error}</p>
+          ) : filteredDestinations.length > 0 ? (
             filteredDestinations.map((place) => (
               <article
                 className="destination-card"
-                key={place.slug}
+                key={place.id}
                 role="button"
                 tabIndex={0}
                 aria-label={`Book a trip to ${place.name}`}
@@ -148,7 +146,7 @@ function Destinations() {
                 }}
               >
                 <div className="destination-image">
-                  <img src={place.image} alt={place.name} loading="lazy" />
+                  <img src={place.image_url} alt={place.name} loading="lazy" />
                   <span>{place.category}</span>
                 </div>
 

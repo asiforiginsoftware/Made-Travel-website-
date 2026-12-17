@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -84,5 +85,33 @@ class AuthApiTest extends TestCase
                 'password' => 'password123',
             ])->assertOk()
             ->assertJsonPath('is_admin', true);
+    }
+
+    public function test_authenticated_user_can_sign_out(): void
+    {
+        $admin = User::create([
+            'name' => 'Travel Admin',
+            'email' => 'admin@example.com',
+            'password' => 'password123',
+        ]);
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $this->withHeader('Origin', 'http://localhost:5173')
+            ->postJson('/api/login', [
+                'email' => 'admin@example.com',
+                'password' => 'password123',
+            ])
+            ->assertOk();
+
+        $this->withHeader('Origin', 'http://localhost:5173')
+            ->postJson('/api/logout')
+            ->assertOk()
+            ->assertJsonPath('success', true);
+
+        Auth::forgetGuards();
+
+        $this->withHeader('Origin', 'http://localhost:5173')
+            ->getJson('/api/user')
+            ->assertUnauthorized();
     }
 }

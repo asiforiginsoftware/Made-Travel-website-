@@ -531,6 +531,8 @@
 .service-modal {
   width: 100%;
   max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
   background: white;
   border-radius: 13px;
   padding: 25px;
@@ -562,18 +564,26 @@
 }
 
 .service-modal input,
-.service-modal select {
+.service-modal select,
+.service-modal textarea {
   width: 100%;
-  height: 43px;
-  padding: 0 12px;
+  min-height: 43px;
+  padding: 10px 12px;
   border: 1px solid #dce1e7;
   border-radius: 7px;
   outline: none;
   font-size: 14px;
 }
 
+.service-modal textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
 .service-modal input:focus,
-.service-modal select:focus {
+.service-modal select:focus,
+.service-modal textarea:focus {
   border-color: #009b68;
 }
 
